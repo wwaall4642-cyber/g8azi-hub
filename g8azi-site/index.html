@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G8AZI | Hub</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --card: #111827;
+      --accent: #38bdf8;
+      --live: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background:
+        linear-gradient(rgba(7, 11, 18, 0.86), rgba(7, 11, 18, 0.96)),
+        url("bg-clean.jpg") center / cover fixed no-repeat;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 16px 98px;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .status-pill.live .dot { background: var(--live); box-shadow: 0 0 10px var(--live); }
+    .lang-btn {
+      background: rgba(17, 24, 39, 0.92); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 13px;
+    }
+
+    .banner-wrap {
+      width: 100%; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); margin-bottom: 16px; background: var(--card);
+    }
+    .banner-wrap img { width: 100%; height: 96px; object-fit: cover; display: block; }
+
+    .hero {
+      position: relative; text-align: center; margin-bottom: 16px;
+      padding: 20px 14px; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(rgba(7, 11, 18, 0.72), rgba(7, 11, 18, 0.88)),
+        url("hero.jpg") center / cover no-repeat;
+    }
+    .logo {
+      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); box-shadow: 0 0 24px rgba(56, 189, 248, 0.3);
+      margin-bottom: 10px; background: var(--card);
+    }
+    .hero h1 { font-size: 24px; letter-spacing: 1px; }
+    .hero p { color: #cbd5e1; font-size: 13px; margin-top: 4px; }
+
+    .live-box {
+      background: rgba(17, 24, 39, 0.94); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 16px;
+    }
+    .live-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .live-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12px; color: #cbd5e1; }
+    .tag {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .tag.live-tag { border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+    .live-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-btn {
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .thumb-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #05080d;
+    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 12px; background: linear-gradient(transparent, rgba(5, 8, 13, 0.9));
+    }
+    .embed-wrap {
+      display: none; position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #05080d; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .embed-wrap.show { display: block; }
+    .embed-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fade 0.2s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .link-card {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border); color: var(--text);
+      text-decoration: none; padding: 14px 18px; border-radius: 14px; margin-bottom: 10px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .link-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .link-card span { font-weight: 700; font-size: 15px; }
+    .link-card small { color: var(--accent); font-size: 14px; }
+
+    .box {
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; text-align: center;
+    }
+    .rules-img {
+      width: 100%; max-width: 420px; border-radius: 14px;
+      border: 1px solid var(--border); display: block; margin: 0 auto;
+    }
+    .btn {
+      background: var(--accent); color: #06101a; border: none; padding: 10px 18px;
+      border-radius: 11px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    canvas {
+      background: #06090f; border: 1px solid var(--border);
+      border-radius: 12px; display: block; margin: 12px auto; max-width: 100%;
+    }
+    .pad {
+      display: grid; grid-template-columns: repeat(3, 56px); gap: 8px;
+      justify-content: center; margin: 10px 0 12px; direction: ltr;
+    }
+    .pad button {
+      height: 44px; border-radius: 10px; border: 1px solid var(--border);
+      background: #182235; color: var(--text); font-weight: 800; cursor: pointer;
+    }
+    .pad .empty { visibility: hidden; }
+
+    .nav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 460px;
+      background: rgba(17, 24, 39, 0.95); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 18px;
+      display: flex; justify-content: space-around; padding: 8px;
+    }
+    .nav button {
+      background: none; border: none; color: var(--muted); padding: 8px 10px;
+      border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 700;
+    }
+    .nav button.active { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="status-pill" id="liveBadge">
+        <span class="dot"></span>
+        <span id="liveText" data-ar="جاري الفحص..." data-en="CHECKING...">جاري الفحص...</span>
+      </div>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
+    </div>
+
+    <div class="banner-wrap">
+      <img src="banner.jpeg" alt="G8AZI Banner" onerror="this.parentElement.style.display='none'" />
+    </div>
+
+    <div class="hero">
+      <img src="logo.jpg" alt="G8AZI Logo" class="logo" onerror="this.style.display='none'" />
+      <h1>G8AZI</h1>
+      <p data-ar="حسابات البث، القوانين، الدعم، والألعاب" data-en="Stream socials, rules, support, and games">حسابات البث، القوانين، الدعم، والألعاب</p>
+    </div>
+
+    <div class="live-box">
+      <div class="live-header">
+        <strong style="font-size:14px;" data-ar="بث Kick المباشر" data-en="Kick Live Stream">بث Kick المباشر</strong>
+        <div class="live-actions">
+          <button class="mini-btn" onclick="checkKickStatus(true)" data-ar="تحديث" data-en="Refresh">تحديث</button>
+          <button class="mini-btn" onclick="toggleEmbed()" data-ar="المشغل" data-en="Player">المشغل</button>
+        </div>
+      </div>
+
+      <div class="live-meta">
+        <span class="tag" id="gameTag" data-ar="اللعبة: —" data-en="Game: —">اللعبة: —</span>
+        <span class="tag" id="viewersTag" data-ar="المشاهدون: —" data-en="Viewers: —">المشاهدون: —</span>
+      </div>
+
+      <div class="embed-wrap" id="embedWrap">
+        <iframe id="kickFrame" src="" allowfullscreen></iframe>
+      </div>
+
+      <div class="thumb-wrap" id="thumbWrap">
+        <img id="thumbImg" src="hero.jpg" alt="Stream Preview" />
+        <div class="thumb-overlay">
+          <div id="streamTitle" style="font-size:13px; font-weight:700;" data-ar="غير متصل حالياً" data-en="Currently Offline">غير متصل حالياً</div>
+          <small style="color:var(--muted);" data-ar="يتحدث تلقائياً كل 45 ثانية عند نشره عبر Netlify Functions." data-en="Auto-updates every 45s when deployed with Netlify Functions.">يتحدث تلقائياً كل 45 ثانية عند نشره عبر Netlify Functions.</small>
+        </div>
+      </div>
+
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <small style="color:var(--muted);" id="syncNote" data-ar="إذا لم يظهر المشغل داخل الموقع، افتحه مباشرة على Kick." data-en="If the player doesn't load here, open directly on Kick.">إذا لم يظهر المشغل داخل الموقع، افتحه مباشرة على Kick.</small>
+        <a class="mini-btn" href="https://kick.com/g8azi" target="_blank" style="text-decoration:none;">Kick ↗</a>
+      </div>
+    </div>
+
+    <div id="links" class="section active">
+      <a class="link-card" href="https://kick.com/g8azi" target="_blank"><span>Kick</span><small>↗</small></a>
+      <a class="link-card" href="https://discord.gg/2AUBmUX9FF" target="_blank"><span>Discord</span><small>↗</small></a>
+      <a class="link-card" href="https://whatsapp.com/channel/0029VbEEIvp23n3YtwpTBx3J" target="_blank"><span>WhatsApp Channel</span><small>↗</small></a>
+      <a class="link-card" href="https://x.com/G4ior" target="_blank"><span>X</span><small>↗</small></a>
+      <a class="link-card" href="https://www.tiktok.com/@g8azi_" target="_blank"><span>TikTok</span><small>↗</small></a>
+      <a class="link-card" href="https://abnpay.co/s/WMd_mF" target="_blank"><span data-ar="الدعم (ABNPay)" data-en="Support (ABNPay)">الدعم (ABNPay)</span><small>↗</small></a>
+    </div>
+
+    <div id="rules" class="section">
+      <div class="box">
+        <h3 style="margin-bottom:12px;" data-ar="قوانين البث" data-en="Stream Rules">قوانين البث</h3>
+        <img src="rules.png" alt="Stream Rules" class="rules-img" />
+      </div>
+    </div>
+
+    <div id="donate" class="section">
+      <div class="box">
+        <h3 data-ar="دعم القناة" data-en="Support G8AZI">دعم القناة</h3>
+        <p style="color:var(--muted); margin: 10px 0 16px; font-size: 14px;" data-ar="رابط الدعم المباشر عبر ABNPay" data-en="Direct support link via ABNPay">رابط الدعم المباشر عبر ABNPay</p>
+        <a class="btn" href="https://abnpay.co/s/WMd_mF" target="_blank" data-ar="ادعم الآن" data-en="Donate Now">ادعم الآن</a>
+      </div>
+    </div>
+
+    <div id="game" class="section">
+      <div class="box">
+        <h3 data-ar="لعبة الثعبان (Snake)" data-en="Snake Mini-Game">لعبة الثعبان (Snake)</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:4px;">
+          <span data-ar="النقاط:" data-en="Score:">النقاط:</span> <b id="score">0</b> |
+          <span data-ar="أعلى نتيجة:" data-en="Best:">أعلى نتيجة:</span> <b id="best">0</b>
+        </p>
+        <canvas id="snakeCanvas" width="280" height="280"></canvas>
+        <div class="pad">
+          <div class="empty"></div>
+          <button onclick="setDir('UP')">▲</button>
+          <div class="empty"></div>
+          <button onclick="setDir('LEFT')">◀</button>
+          <button onclick="setDir('DOWN')">▼</button>
+          <button onclick="setDir('RIGHT')">▶</button>
+        </div>
+        <button class="btn" onclick="startSnake()" data-ar="ابدأ / إعادة" data-en="Start / Restart">ابدأ / إعادة</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="active" onclick="showTab('links', this)" data-ar="الروابط" data-en="Links">الروابط</button>
+    <button onclick="showTab('rules', this)" data-ar="القوانين" data-en="Rules">القوانين</button>
+    <button onclick="showTab('donate', this)" data-ar="الدعم" data-en="Support">الدعم</button>
+    <button onclick="showTab('game', this)" data-ar="اللعبة" data-en="Game">اللعبة</button>
+  </nav>
+
+  <script>
+    let currentLang = 'ar';
+    let lastKickData = { live: false, viewers: 0, game: '', title: '', thumbnail: '' };
+    let userOpenedEmbed = false;
+
+    function toggleLang() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+      renderKickUI(lastKickData);
+    }
+
+    function renderKickUI(data) {
+      lastKickData = data;
+      const badge = document.getElementById('liveBadge');
+      const txt = document.getElementById('liveText');
+      const gameTag = document.getElementById('gameTag');
+      const viewersTag = document.getElementById('viewersTag');
+      const streamTitle = document.getElementById('streamTitle');
+      const thumbImg = document.getElementById('thumbImg');
+      const thumbWrap = document.getElementById('thumbWrap');
+      const embedWrap = document.getElementById('embedWrap');
+      const frame = document.getElementById('kickFrame');
+
+      badge.classList.toggle('live', Boolean(data.live));
+      txt.textContent = data.live
+        ? (currentLang === 'ar' ? 'مباشر الآن' : 'LIVE NOW')
+        : (currentLang === 'ar' ? 'غير متصل' : 'OFFLINE');
+
+      gameTag.classList.toggle('live-tag', Boolean(data.live));
+      gameTag.textContent = (currentLang === 'ar' ? 'اللعبة: ' : 'Game: ') + (data.game || '—');
+      viewersTag.textContent = (currentLang === 'ar' ? 'المشاهدون: ' : 'Viewers: ') + (data.live ? data.viewers : '—');
+
+      if (data.live) {
+        streamTitle.textContent = data.title || (currentLang === 'ar' ? 'بث مباشر على Kick' : 'Live on Kick');
+        if (data.thumbnail) thumbImg.src = data.thumbnail;
+        if (userOpenedEmbed && !frame.src) frame.src = 'https://player.kick.com/g8azi';
+      } else {
+        streamTitle.textContent = currentLang === 'ar' ? 'غير متصل حالياً' : 'Currently Offline';
+        thumbImg.src = 'hero.jpg';
+        if (!userOpenedEmbed) {
+          embedWrap.classList.remove('show');
+          thumbWrap.style.display = 'block';
+        }
+      }
+    }
+
+    async function checkKickStatus(manual = false) {
+      try {
+        const res = await fetch('/.netlify/functions/kick-status', { cache: 'no-store' });
+        if (!res.ok) throw new Error('bad_response');
+        const data = await res.json();
+        renderKickUI(data);
+        if (data.live && !frameHasSrc()) {
+          document.getElementById('kickFrame').src = 'https://player.kick.com/g8azi';
+          document.getElementById('embedWrap').classList.add('show');
+          document.getElementById('thumbWrap').style.display = 'none';
+        }
+      } catch (e) {
+        if (manual) {
+          renderKickUI({ live: false, viewers: 0, game: '', title: '', thumbnail: '' });
+        }
+      }
+    }
+
+    function frameHasSrc() {
+      return Boolean(document.getElementById('kickFrame').src);
+    }
+
+    function toggleEmbed() {
+      const wrap = document.getElementById('embedWrap');
+      const thumbWrap = document.getElementById('thumbWrap');
+      const frame = document.getElementById('kickFrame');
+      userOpenedEmbed = !wrap.classList.contains('show');
+      wrap.classList.toggle('show', userOpenedEmbed);
+      thumbWrap.style.display = userOpenedEmbed ? 'none' : 'block';
+      if (userOpenedEmbed && !frame.src) {
+        frame.src = 'https://player.kick.com/g8azi';
+      }
+    }
+
+    checkKickStatus();
+    setInterval(checkKickStatus, 45000);
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const canvas = document.getElementById('snakeCanvas');
+    const ctx = canvas.getContext('2d');
+    const box = 20;
+    let snake, dir, food, score, gameLoop;
+    let best = Number(localStorage.getItem('g8azi_snake_best') || 0);
+    document.getElementById('best').textContent = best;
+
+    function setDir(next) {
+      if (next === 'UP' && dir !== 'DOWN') dir = 'UP';
+      if (next === 'DOWN' && dir !== 'UP') dir = 'DOWN';
+      if (next === 'LEFT' && dir !== 'RIGHT') dir = 'LEFT';
+      if (next === 'RIGHT' && dir !== 'LEFT') dir = 'RIGHT';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp') setDir('UP');
+      if (e.key === 'ArrowDown') setDir('DOWN');
+      if (e.key === 'ArrowLeft') setDir('LEFT');
+      if (e.key === 'ArrowRight') setDir('RIGHT');
+    });
+
+    function spawnFood() {
+      return { x: Math.floor(Math.random() * 14) * box, y: Math.floor(Math.random() * 14) * box };
+    }
+
+    function startSnake() {
+      clearInterval(gameLoop);
+      snake = [{ x: 140, y: 140 }];
+      dir = 'RIGHT';
+      score = 0;
+      food = spawnFood();
+      document.getElementById('score').textContent = score;
+      gameLoop = setInterval(drawSnake, 130);
+    }
+
+    function drawSnake() {
+      ctx.fillStyle = '#06090f';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#f43f5e';
+      ctx.fillRect(food.x, food.y, box - 2, box - 2);
+
+      let head = { ...snake[0] };
+      if (dir === 'UP') head.y -= box;
+      if (dir === 'DOWN') head.y += box;
+      if (dir === 'LEFT') head.x -= box;
+      if (dir === 'RIGHT') head.x += box;
+
+      if (head.x < 0 || head.y < 0 || head.x >= 280 || head.y >= 280 || snake.some(s => s.x === head.x && s.y === head.y)) {
+        clearInterval(gameLoop);
+        return;
+      }
+
+      snake.unshift(head);
+      if (head.x === food.x && head.y === food.y) {
+        score++;
+        document.getElementById('score').textContent = score;
+        if (score > best) {
+          best = score;
+          localStorage.setItem('g8azi_snake_best', best);
+          document.getElementById('best').textContent = best;
+        }
+        food = spawnFood();
+      } else {
+        snake.pop();
+      }
+
+      snake.forEach((part, i) => {
+        ctx.fillStyle = i === 0 ? '#38bdf8' : '#0284c7';
+        ctx.fillRect(part.x, part.y, box - 2, box - 2);
+      });
+    }
+  </script>
+</body>
+</html>
