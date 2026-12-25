@@ -149,7 +149,14 @@
     }
     .frame-box iframe { width: 100%; height: 100%; border: 0; }
     .chat-box { height: 100%; min-height: 390px; display: flex; flex-direction: column; }
+    .chat-frame-wrap { position: relative; flex: 1; min-height: 330px; display: flex; flex-direction: column; }
     .chat-box iframe { flex: 1; width: 100%; min-height: 330px; border: 0; border-radius: 14px; background: #05080d; }
+    .chat-fallback {
+      display: none; flex: 1; border-radius: 14px; border: 1px dashed var(--border);
+      background: rgba(5, 8, 13, 0.75); padding: 20px; text-align: center;
+      flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+    .chat-fallback.is-visible { display: flex; }
 
     .rules-img { width: 100%; max-width: 680px; border-radius: 18px; border: 1px solid var(--border); display: block; margin: 0 auto; }
 
@@ -278,9 +285,15 @@
         <div class="card chat-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <strong style="font-size:14px;" data-ar="الشات المباشر" data-en="Live Chat">الشات المباشر</strong>
-            <a href="https://kick.com/g8azi/chatroom" target="_blank" style="color:var(--accent);font-size:12px;text-decoration:none;">Pop out ↗</a>
+            <a href="https://kick.com/popout/g8azi/chat" target="_blank" rel="noopener" style="color:var(--accent);font-size:12px;text-decoration:none;">Pop out ↗</a>
           </div>
-          <iframe src="https://kick.com/g8azi/chatroom"></iframe>
+          <div class="chat-frame-wrap">
+            <iframe id="kickChat" src="https://kick.com/popout/g8azi/chat" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="chat-fallback" id="chatFallback">
+              <p style="color:var(--muted);font-size:13px;" data-ar="منصة Kick تمنع عرض الشات داخل الإطار في بعض المتصفحات. افتحه في نافذة مستقلة." data-en="Kick blocks embedding chat in some browsers. Open it in a pop-out window.">منصة Kick تمنع عرض الشات داخل الإطار في بعض المتصفحات. افتحه في نافذة مستقلة.</p>
+              <a class="btn-accent" href="https://kick.com/popout/g8azi/chat" target="_blank" rel="noopener" data-ar="فتح الشات ↗" data-en="Open Chat ↗">فتح الشات ↗</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -357,6 +370,39 @@
       const f = document.getElementById("kickPlayer");
       f.src = f.src ? "" : "https://player.kick.com/g8azi";
     }
+
+    // تحقق سريع إذا iframe الشات تعذّر تحميله أو رجّع صفحة فارغة
+    (function initChatGuard() {
+      const frame = document.getElementById("kickChat");
+      const fallback = document.getElementById("chatFallback");
+      let loaded = false;
+
+      frame.addEventListener("load", () => {
+        loaded = true;
+        try {
+          const doc = frame.contentDocument || frame.contentWindow?.document;
+          const text = doc?.body?.innerText?.trim() || "";
+          if (text.includes('"message"') || text.length < 15) {
+            frame.style.display = "none";
+            fallback.classList.add("is-visible");
+          }
+        } catch (_) {
+          // Cross-origin: نتركه ظاهراً إلا إذا فشل التحميل
+        }
+      });
+
+      frame.addEventListener("error", () => {
+        frame.style.display = "none";
+        fallback.classList.add("is-visible");
+      });
+
+      setTimeout(() => {
+        if (!loaded) {
+          frame.style.display = "none";
+          fallback.classList.add("is-visible");
+        }
+      }, 6000);
+    })();
 
     function renderStatus(data) {
       lastStatus = data || { live: false, game: "", viewers: 0 };
