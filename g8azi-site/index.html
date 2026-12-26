@@ -40,7 +40,7 @@
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; }
@@ -66,7 +66,7 @@
     }
     .btn-ghost:hover, .btn-accent:hover { transform: translateY(-1px); }
 
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 80px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 80px; }
 
     .hero {
       position: relative; margin-top: 18px; border-radius: 24px; overflow: hidden;
@@ -95,11 +95,12 @@
       font-size: clamp(44px, 7vw, 72px); line-height: 1; font-weight: 700;
       text-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
     }
-    .hero-sub { max-width: 640px; margin: 12px auto 0; color: #e2e8f0; font-size: 15px; line-height: 1.8; }
+    .hero-sub { max-width: 680px; margin: 12px auto 0; color: #e2e8f0; font-size: 15px; line-height: 1.8; }
     .hero-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
     .hero-meta { margin-top: 14px; font-size: 12px; color: var(--muted); display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
     .section { margin-top: 38px; }
+    .section-wide { max-width: 1320px; margin-inline: auto; }
     .section-head { margin-bottom: 16px; }
     .section-head .eyebrow { font-size: 11px; letter-spacing: 2px; color: var(--accent); font-weight: 800; }
     .section-head h2 { font-family: "Cormorant Garamond", serif; font-size: 36px; font-weight: 700; }
@@ -127,7 +128,7 @@
     }
     .social-img-card::after {
       content: ""; position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(180deg, rgba(7, 11, 18, 0.1) 0%, rgba(7, 11, 18, 0.85) 100%);
+      background: linear-gradient(180deg, rgba(7, 11, 18, 0.12) 0%, rgba(7, 11, 18, 0.85) 100%);
     }
     .social-img-card span { position: relative; z-index: 2; }
     .social-img-card:hover { transform: translateY(-2px); border-color: var(--accent); }
@@ -143,20 +144,20 @@
     .poster-card:hover { border-color: var(--accent); }
     .poster-card h3 { font-family: "Cormorant Garamond", serif; font-size: 34px; }
 
-    .stream-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 14px; }
+    .stream-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; align-items: stretch; }
     .stream-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
       padding: 10px 14px; margin-bottom: 12px; font-size: 13px;
     }
     .frame-box {
-      position: relative; width: 100%; aspect-ratio: 16 / 9;
-      border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #05080d;
+      position: relative; width: 100%; min-height: 620px; aspect-ratio: 16 / 9;
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: #05080d;
     }
     .frame-box iframe { width: 100%; height: 100%; border: 0; }
-    .chat-box { height: 100%; min-height: 640px; display: flex; flex-direction: column; }
-    .chat-frame-wrap { position: relative; flex: 1; min-height: 570px; display: flex; flex-direction: column; }
-    .chat-box iframe { flex: 1; width: 100%; height: 100%; min-height: 570px; border: 0; border-radius: 14px; background: #05080d; }
+    .chat-box { height: 100%; min-height: 700px; display: flex; flex-direction: column; }
+    .chat-frame-wrap { position: relative; flex: 1; min-height: 630px; display: flex; flex-direction: column; }
+    .chat-box iframe { flex: 1; width: 100%; height: 100%; min-height: 630px; border: 0; border-radius: 14px; background: #05080d; }
     .chat-fallback {
       display: none; flex: 1; border-radius: 14px; border: 1px dashed var(--border);
       background: rgba(5, 8, 13, 0.75); padding: 20px; text-align: center;
@@ -196,6 +197,7 @@
       .span-6, .chars-grid { grid-template-columns: 1fr; grid-column: span 12; }
       .socials-grid { grid-template-columns: repeat(2, 1fr); }
       .stream-grid { grid-template-columns: 1fr; }
+      .frame-box { min-height: 240px; }
       .nav-links { display: none; }
     }
   </style>
@@ -231,9 +233,9 @@
       </div>
       <h1>G8AZI</h1>
       <p class="hero-sub"
-         data-ar="❄ معاكم أخوكم غازي الجهني من جدة، أبث مباشر بشكل يومي وحياكم الله في البث في أي وقت تنورونا. ❄"
-         data-en="❄ Ghazi Al-Juhani from Jeddah — daily live streams, welcome anytime. ❄">
-        ❄ معاكم أخوكم غازي الجهني من جدة، أبث مباشر بشكل يومي وحياكم الله في البث في أي وقت تنورونا. ❄
+         data-ar="❄ معاكم أخوكم غازي الجهني من جدة، أبث مباشر بشكل يومي وحياكم الله في البث في أي وقت تنورونا"
+         data-en="❄ Ghazi Al-Juhani from Jeddah — daily live streams, welcome anytime">
+        ❄ معاكم أخوكم غازي الجهني من جدة، أبث مباشر بشكل يومي وحياكم الله في البث في أي وقت تنورونا
       </p>
       <div class="hero-cta">
         <a class="btn-accent" href="#live" data-ar="مشغل البث المباشر" data-en="Open Live Player">مشغل البث المباشر</a>
@@ -254,23 +256,23 @@
       <div class="bento">
         <div class="span-12 socials-grid">
           <a class="social-img-card" href="https://kick.com/g8azi" target="_blank">
-            <img src="kick.png" alt="Kick" onerror="this.style.display='none'" />
+            <img data-base="kick" src="kick.png" alt="Kick" />
             <span>Kick ↗</span>
           </a>
           <a class="social-img-card" href="https://www.tiktok.com/@g8azi_" target="_blank">
-            <img src="tiktok.png" alt="TikTok" onerror="this.style.display='none'" />
+            <img data-base="tiktok" src="tiktok.png" alt="TikTok" />
             <span>TikTok ↗</span>
           </a>
           <a class="social-img-card" href="https://discord.gg/2AUBmUX9FF" target="_blank">
-            <img src="discord.png" alt="Discord" onerror="this.style.display='none'" />
+            <img data-base="discord" src="discord.png" alt="Discord" />
             <span>Discord ↗</span>
           </a>
           <a class="social-img-card" href="https://x.com/G4ior" target="_blank">
-            <img src="x.png" alt="X" onerror="this.style.display='none'" />
+            <img data-base="x" src="x.png" alt="X" />
             <span>X ↗</span>
           </a>
           <a class="social-img-card" href="https://whatsapp.com/channel/0029VbEEIvp23n3YtwpTBx3J" target="_blank">
-            <img src="whatsapp.png" alt="WhatsApp" onerror="this.style.display='none'" />
+            <img data-base="whatsapp" src="whatsapp.png" alt="WhatsApp" />
             <span>WhatsApp ↗</span>
           </a>
         </div>
@@ -289,7 +291,7 @@
       </div>
     </section>
 
-    <section class="section" id="live">
+    <section class="section section-wide" id="live">
       <div class="section-head">
         <div class="eyebrow">LIVE</div>
         <h2 data-ar="شاهد البث" data-en="Watch the stream">شاهد البث</h2>
@@ -334,8 +336,8 @@
         <h2 data-ar="عن غازي وقوانين البث" data-en="About & Stream Rules">عن غازي وقوانين البث</h2>
       </div>
       <div class="card rules-grid">
-        <img class="rules-img" src="aboutt.png" alt="About G8AZI" onerror="this.style.display='none'" />
-        <img class="rules-img" src="rules.png" alt="G8AZI Stream Rules" />
+        <img class="rules-img" data-base="aboutt" src="aboutt.png" alt="About G8AZI" />
+        <img class="rules-img" data-base="rules" src="rules.png" alt="G8AZI Stream Rules" />
       </div>
     </section>
 
@@ -400,6 +402,21 @@
   <script>
     let lang = "ar";
     let lastStatus = { live: false, game: "", viewers: 0 };
+
+    // تجربة الامتدادات تلقائياً (png -> jpg -> jpeg) لتفادي مشاكل أسماء الصور على GitHub
+    document.querySelectorAll("img[data-base]").forEach(img => {
+      const exts = ["png", "jpg", "jpeg", "webp"];
+      const base = img.getAttribute("data-base");
+      let idx = 0;
+      img.addEventListener("error", () => {
+        idx++;
+        if (idx < exts.length) {
+          img.src = `${base}.${exts[idx]}`;
+        } else {
+          img.style.display = "none";
+        }
+      });
+    });
 
     function toggleLang() {
       lang = lang === "ar" ? "en" : "ar";
