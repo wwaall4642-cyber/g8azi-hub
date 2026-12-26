@@ -165,8 +165,7 @@
     }
     .chat-fallback.is-visible { display: flex; }
 
-    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: center; }
-    .rules-img { width: 100%; border-radius: 18px; border: 1px solid var(--border); display: block; }
+    .rules-img { width: 100%; max-width: 720px; border-radius: 18px; border: 1px solid var(--border); display: block; margin: 0 auto; }
 
     .chars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .char-card {
@@ -332,11 +331,10 @@
 
     <section class="section" id="rules">
       <div class="section-head">
-        <div class="eyebrow">ABOUT & RULES</div>
-        <h2 data-ar="عن غازي وقوانين البث" data-en="About & Stream Rules">عن غازي وقوانين البث</h2>
+        <div class="eyebrow">RULES</div>
+        <h2 data-ar="قوانين البث" data-en="Stream Rules">قوانين البث</h2>
       </div>
-      <div class="card rules-grid">
-        <img class="rules-img" data-base="aboutt" src="aboutt.png" alt="About G8AZI" />
+      <div class="card" style="text-align:center;">
         <img class="rules-img" data-base="rules" src="rules.png" alt="G8AZI Stream Rules" />
       </div>
     </section>
@@ -403,7 +401,6 @@
     let lang = "ar";
     let lastStatus = { live: false, game: "", viewers: 0 };
 
-    // تجربة الامتدادات تلقائياً (png -> jpg -> jpeg) لتفادي مشاكل أسماء الصور على GitHub
     document.querySelectorAll("img[data-base]").forEach(img => {
       const exts = ["png", "jpg", "jpeg", "webp"];
       const base = img.getAttribute("data-base");
