@@ -13,8 +13,8 @@
       --surface: rgba(13, 20, 33, 0.86);
       --surface-2: rgba(19, 29, 46, 0.92);
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.16);
       --live: #22c55e;
+      --crime: #f43f5e;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.18);
@@ -48,7 +48,7 @@
     .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
     .nav-links a {
       color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 700;
-      letter-spacing: 0.5px; transition: color 0.15s;
+      transition: color 0.15s;
     }
     .nav-links a:hover { color: var(--accent); }
     .top-actions { display: flex; align-items: center; gap: 8px; }
@@ -95,7 +95,7 @@
       font-size: clamp(44px, 7vw, 72px); line-height: 1; font-weight: 700;
       text-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
     }
-    .hero-sub { max-width: 580px; margin: 12px auto 0; color: #cbd5e1; font-size: 15px; }
+    .hero-sub { max-width: 640px; margin: 12px auto 0; color: #e2e8f0; font-size: 15px; line-height: 1.8; }
     .hero-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
     .hero-meta { margin-top: 14px; font-size: 12px; color: var(--muted); display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
@@ -112,19 +112,25 @@
       transition: transform 0.2s, border-color 0.2s;
     }
     .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.45); }
-    .span-8 { grid-column: span 8; }
-    .span-4 { grid-column: span 4; }
     .span-12 { grid-column: span 12; }
     .span-6 { grid-column: span 6; }
 
-    .socials-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
-    .social-pill {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 16px; border-radius: 14px; text-decoration: none;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      font-weight: 700; font-size: 14px; transition: border-color 0.15s, transform 0.15s;
+    .socials-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 14px; }
+    .social-img-card {
+      position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 12px;
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 13px;
+      background: var(--surface-2); transition: transform 0.18s, border-color 0.18s;
     }
-    .social-pill:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .social-img-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+    }
+    .social-img-card::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(7, 11, 18, 0.1) 0%, rgba(7, 11, 18, 0.85) 100%);
+    }
+    .social-img-card span { position: relative; z-index: 2; }
+    .social-img-card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
     .poster-card {
       position: relative; min-height: 330px; border-radius: 20px; overflow: hidden;
@@ -158,8 +164,28 @@
     }
     .chat-fallback.is-visible { display: flex; }
 
-    .rules-img { width: 100%; max-width: 680px; border-radius: 18px; border: 1px solid var(--border); display: block; margin: 0 auto; }
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: center; }
+    .rules-img { width: 100%; border-radius: 18px; border: 1px solid var(--border); display: block; }
 
+    .chars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .char-card {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      padding: 24px; display: flex; flex-direction: column; gap: 10px;
+      backdrop-filter: blur(10px);
+    }
+    .char-card:hover { border-color: rgba(56, 189, 248, 0.5); transform: translateY(-2px); }
+    .char-badge {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .char-badge.iaa { background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .char-badge.crime { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .char-name { font-family: "Cormorant Garamond", serif; font-size: 32px; font-weight: 700; line-height: 1.05; }
+    .char-desc { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    .games-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; justify-content: center; }
     .game-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     canvas { background: #05080d; border: 1px solid var(--border); border-radius: 14px; max-width: 100%; }
     .pad { display: grid; grid-template-columns: repeat(3, 58px); gap: 8px; direction: ltr; }
@@ -167,8 +193,8 @@
     .pad .empty { visibility: hidden; }
 
     @media (max-width: 900px) {
-      .span-8, .span-4, .span-6 { grid-column: span 12; }
-      .socials-row { grid-template-columns: repeat(2, 1fr); }
+      .span-6, .chars-grid { grid-template-columns: 1fr; grid-column: span 12; }
+      .socials-grid { grid-template-columns: repeat(2, 1fr); }
       .stream-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
@@ -185,8 +211,8 @@
         <a href="#live" data-ar="البث" data-en="LIVE">البث</a>
         <a href="#links" data-ar="الروابط" data-en="LINKS">الروابط</a>
         <a href="#rules" data-ar="القوانين" data-en="RULES">القوانين</a>
-        <a href="#donate" data-ar="الدعم" data-en="DONATE">الدعم</a>
-        <a href="#game" data-ar="اللعبة" data-en="GAME">اللعبة</a>
+        <a href="#characters" data-ar="الشخصيات" data-en="CHARACTERS">الشخصيات</a>
+        <a href="#game">Snake Game</a>
       </nav>
       <div class="top-actions">
         <button class="btn-ghost" id="langBtn" onclick="toggleLang()">EN</button>
@@ -204,7 +230,11 @@
         <span id="liveLabel" data-ar="جاري الفحص..." data-en="CHECKING...">جاري الفحص...</span>
       </div>
       <h1>G8AZI</h1>
-      <p class="hero-sub" data-ar="بثوث Kick، مجتمع Discord، قوانين البث، دعم مباشر، ولعبة سريعة بين الأقيام." data-en="Kick streams, Discord community, stream rules, direct support, and a quick mini-game.">بثوث Kick، مجتمع Discord، قوانين البث، دعم مباشر، ولعبة سريعة بين الأقيام.</p>
+      <p class="hero-sub"
+         data-ar="❄ معاكم أخوكم غازي الجهني من جدة، أبث مباشر بشكل يومي وحياكم الله في البث في أي وقت تنورونا. ❄"
+         data-en="❄ Ghazi Al-Juhani from Jeddah — daily live streams, welcome anytime. ❄">
+        ❄ معاكم أخوكم غازي الجهني من جدة، أبث مباشر بشكل يومي وحياكم الله في البث في أي وقت تنورونا. ❄
+      </p>
       <div class="hero-cta">
         <a class="btn-accent" href="#live" data-ar="مشغل البث المباشر" data-en="Open Live Player">مشغل البث المباشر</a>
         <a class="btn-ghost" href="https://discord.gg/2AUBmUX9FF" target="_blank">Discord</a>
@@ -222,27 +252,27 @@
         <h2 data-ar="كل شيء في مكان واحد" data-en="Everything in one place">كل شيء في مكان واحد</h2>
       </div>
       <div class="bento">
-        <div class="card span-8">
-          <div class="eyebrow" style="color:var(--accent);font-size:11px;font-weight:800;">KICK CHANNEL</div>
-          <h3 style="font-size:24px;margin-top:4px;" data-ar="تابع البث أول بأول" data-en="Catch live sessions on Kick">تابع البث أول بأول</h3>
-          <p style="color:var(--muted);font-size:14px;margin:6px 0 14px;" data-ar="ادخل القناة وفعل التنبيهات لأي بث جديد." data-en="Jump into the channel and stay up to date.">ادخل القناة وفعل التنبيهات لأي بث جديد.</p>
-          <a class="btn-accent" href="https://kick.com/g8azi" target="_blank">Kick / g8azi ↗</a>
-        </div>
-
-        <a class="card span-4" href="https://abnpay.co/s/WMd_mF" target="_blank" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;">
-          <div class="eyebrow" style="color:var(--accent);font-size:11px;font-weight:800;">DIRECT SUPPORT</div>
-          <div>
-            <h3 style="font-size:26px;font-family:'Cormorant Garamond',serif;">Donation</h3>
-            <p style="color:var(--muted);font-size:13px;">ABNPay ↗</p>
-          </div>
-        </a>
-
-        <div class="span-12 socials-row">
-          <a class="social-pill" href="https://kick.com/g8azi" target="_blank"><span>Kick</span><span>↗</span></a>
-          <a class="social-pill" href="https://www.tiktok.com/@g8azi_" target="_blank"><span>TikTok</span><span>↗</span></a>
-          <a class="social-pill" href="https://discord.gg/2AUBmUX9FF" target="_blank"><span>Discord</span><span>↗</span></a>
-          <a class="social-pill" href="https://x.com/G4ior" target="_blank"><span>X</span><span>↗</span></a>
-          <a class="social-pill" href="https://whatsapp.com/channel/0029VbEEIvp23n3YtwpTBx3J" target="_blank"><span>WhatsApp</span><span>↗</span></a>
+        <div class="span-12 socials-grid">
+          <a class="social-img-card" href="https://kick.com/g8azi" target="_blank">
+            <img src="kick.png" alt="Kick" onerror="this.style.display='none'" />
+            <span>Kick ↗</span>
+          </a>
+          <a class="social-img-card" href="https://www.tiktok.com/@g8azi_" target="_blank">
+            <img src="tiktok.png" alt="TikTok" onerror="this.style.display='none'" />
+            <span>TikTok ↗</span>
+          </a>
+          <a class="social-img-card" href="https://discord.gg/2AUBmUX9FF" target="_blank">
+            <img src="discord.png" alt="Discord" onerror="this.style.display='none'" />
+            <span>Discord ↗</span>
+          </a>
+          <a class="social-img-card" href="https://x.com/G4ior" target="_blank">
+            <img src="x.png" alt="X" onerror="this.style.display='none'" />
+            <span>X ↗</span>
+          </a>
+          <a class="social-img-card" href="https://whatsapp.com/channel/0029VbEEIvp23n3YtwpTBx3J" target="_blank">
+            <img src="whatsapp.png" alt="WhatsApp" onerror="this.style.display='none'" />
+            <span>WhatsApp ↗</span>
+          </a>
         </div>
 
         <a class="poster-card span-6" href="#rules">
@@ -300,45 +330,69 @@
 
     <section class="section" id="rules">
       <div class="section-head">
-        <div class="eyebrow">RULES</div>
-        <h2 data-ar="قوانين البث" data-en="Stream Rules">قوانين البث</h2>
+        <div class="eyebrow">ABOUT & RULES</div>
+        <h2 data-ar="عن غازي وقوانين البث" data-en="About & Stream Rules">عن غازي وقوانين البث</h2>
       </div>
-      <div class="card" style="text-align:center;">
+      <div class="card rules-grid">
+        <img class="rules-img" src="aboutt.png" alt="About G8AZI" onerror="this.style.display='none'" />
         <img class="rules-img" src="rules.png" alt="G8AZI Stream Rules" />
       </div>
     </section>
 
-    <section class="section" id="donate">
-      <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
-        <div>
-          <div class="eyebrow" style="color:var(--accent);font-size:11px;font-weight:800;">SUPPORT</div>
-          <h3 style="font-size:26px;" data-ar="دعم G8AZI" data-en="Support G8AZI">دعم G8AZI</h3>
-          <p style="color:var(--muted);font-size:14px;" data-ar="رابط الدعم المباشر عبر ABNPay." data-en="Direct support link through ABNPay.">رابط الدعم المباشر عبر ABNPay.</p>
+    <section class="section" id="characters">
+      <div class="section-head">
+        <div class="eyebrow">ROLEPLAY</div>
+        <h2 data-ar="الشخصيات" data-en="Characters">الشخصيات</h2>
+        <p data-ar="الشخصيات المعتمدة في البث والرول بلاي." data-en="Active roleplay characters featured on stream.">الشخصيات المعتمدة في البث والرول بلاي.</p>
+      </div>
+      <div class="chars-grid">
+        <div class="char-card">
+          <span class="char-badge iaa">IAA • MILITARY</span>
+          <div class="char-name">Ghazi algohani</div>
+          <p class="char-desc" data-ar="شخصية عسكرية تابعة لـ IAA — مهام ميدانية، انضباط، وعمليات خاصة." data-en="IAA military operative — tactical field operations and high-stakes assignments.">شخصية عسكرية تابعة لـ IAA — مهام ميدانية، انضباط، وعمليات خاصة.</p>
         </div>
-        <a class="btn-accent" href="https://abnpay.co/s/WMd_mF" target="_blank" data-ar="ادعم الآن" data-en="Donate Now">ادعم الآن</a>
+        <div class="char-card">
+          <span class="char-badge crime">CRIMINAL • STREET</span>
+          <div class="char-name">Marcus crowe</div>
+          <p class="char-desc" data-ar="شخصية مواطن / مجرم — تحركات سريعة، صفقات خطيرة، ومطاردات." data-en="Criminal persona — underground moves, risky jobs, and high-heat chases.">شخصية مواطن / مجرم — تحركات سريعة، صفقات خطيرة، ومطاردات.</p>
+        </div>
       </div>
     </section>
 
     <section class="section" id="game">
       <div class="section-head">
-        <div class="eyebrow">MINI-GAME</div>
-        <h2 data-ar="لعبة الثعبان" data-en="Snake">لعبة الثعبان</h2>
+        <div class="eyebrow">MINI-GAMES</div>
+        <h2>Snake Game</h2>
       </div>
       <div class="card game-wrap">
-        <p style="color:var(--muted);font-size:14px;">
-          <span data-ar="النقاط:" data-en="Score:">النقاط:</span> <b id="score">0</b> |
-          <span data-ar="أعلى نتيجة:" data-en="Best:">أعلى نتيجة:</span> <b id="best">0</b>
-        </p>
-        <canvas id="snakeCanvas" width="320" height="320"></canvas>
-        <div class="pad">
-          <div class="empty"></div>
-          <button onclick="setDir('UP')">▲</button>
-          <div class="empty"></div>
-          <button onclick="setDir('LEFT')">◀</button>
-          <button onclick="setDir('DOWN')">▼</button>
-          <button onclick="setDir('RIGHT')">▶</button>
+        <div class="games-switch">
+          <button class="btn-accent" id="tabSnake" onclick="switchGame('snake')">Snake Game</button>
+          <button class="btn-ghost" id="tabCatch" onclick="switchGame('catch')">Catch the Crest</button>
         </div>
-        <button class="btn-accent" onclick="startSnake()" data-ar="ابدأ / إعادة" data-en="Start / Restart">ابدأ / إعادة</button>
+
+        <div id="snakePanel" class="game-wrap">
+          <p style="color:var(--muted);font-size:14px;">
+            Score: <b id="score">0</b> | Best: <b id="best">0</b>
+          </p>
+          <canvas id="snakeCanvas" width="320" height="320"></canvas>
+          <div class="pad">
+            <div class="empty"></div>
+            <button onclick="setDir('UP')">▲</button>
+            <div class="empty"></div>
+            <button onclick="setDir('LEFT')">◀</button>
+            <button onclick="setDir('DOWN')">▼</button>
+            <button onclick="setDir('RIGHT')">▶</button>
+          </div>
+          <button class="btn-accent" onclick="startSnake()">Start / Restart</button>
+        </div>
+
+        <div id="catchPanel" class="game-wrap" style="display:none;">
+          <p style="color:var(--muted);font-size:14px;">
+            Score: <b id="catchScore">0</b> | Best: <b id="catchBest">0</b>
+          </p>
+          <canvas id="catchCanvas" width="320" height="320"></canvas>
+          <button class="btn-accent" onclick="startCatch()">Start / Restart</button>
+        </div>
       </div>
     </section>
   </main>
@@ -375,7 +429,6 @@
       const frame = document.getElementById("kickChat");
       const fallback = document.getElementById("chatFallback");
       let loaded = false;
-
       frame.addEventListener("load", () => {
         loaded = true;
         try {
@@ -387,18 +440,8 @@
           }
         } catch (_) {}
       });
-
-      frame.addEventListener("error", () => {
-        frame.style.display = "none";
-        fallback.classList.add("is-visible");
-      });
-
-      setTimeout(() => {
-        if (!loaded) {
-          frame.style.display = "none";
-          fallback.classList.add("is-visible");
-        }
-      }, 6000);
+      frame.addEventListener("error", () => { frame.style.display = "none"; fallback.classList.add("is-visible"); });
+      setTimeout(() => { if (!loaded) { frame.style.display = "none"; fallback.classList.add("is-visible"); } }, 6000);
     })();
 
     function renderStatus(data) {
@@ -408,7 +451,6 @@
       const label = isLive ? (lang === "ar" ? "مباشر الآن" : "LIVE NOW") : (lang === "ar" ? "غير متصل" : "OFFLINE");
       document.getElementById("liveLabel").textContent = label;
       document.getElementById("barStatus").textContent = label;
-
       const gameText = (lang === "ar" ? "اللعبة: " : "Game: ") + (lastStatus.game || "—");
       const viewersText = (lang === "ar" ? "المشاهدون: " : "Viewers: ") + (isLive ? lastStatus.viewers : "—");
       document.getElementById("heroGame").textContent = gameText;
@@ -421,14 +463,21 @@
       try {
         const res = await fetch("/.netlify/functions/kick-status", { cache: "no-store" });
         if (!res.ok) return;
-        const data = await res.json();
-        renderStatus(data);
+        renderStatus(await res.json());
       } catch (_) {}
     }
-
     checkKickStatus();
     setInterval(checkKickStatus, 45000);
 
+    function switchGame(mode) {
+      const isSnake = mode === "snake";
+      document.getElementById("snakePanel").style.display = isSnake ? "flex" : "none";
+      document.getElementById("catchPanel").style.display = isSnake ? "none" : "flex";
+      document.getElementById("tabSnake").className = isSnake ? "btn-accent" : "btn-ghost";
+      document.getElementById("tabCatch").className = !isSnake ? "btn-accent" : "btn-ghost";
+    }
+
+    // Snake Game
     const canvas = document.getElementById("snakeCanvas");
     const ctx = canvas.getContext("2d");
     const box = 20;
@@ -448,50 +497,63 @@
       if (e.key === "ArrowLeft") setDir("LEFT");
       if (e.key === "ArrowRight") setDir("RIGHT");
     });
-    function spawnFood() {
-      return { x: Math.floor(Math.random() * 16) * box, y: Math.floor(Math.random() * 16) * box };
-    }
+    function spawnFood() { return { x: Math.floor(Math.random() * 16) * box, y: Math.floor(Math.random() * 16) * box }; }
     function startSnake() {
       clearInterval(timer);
-      snake = [{ x: 160, y: 160 }];
-      dir = "RIGHT";
-      score = 0;
-      food = spawnFood();
+      snake = [{ x: 160, y: 160 }]; dir = "RIGHT"; score = 0; food = spawnFood();
       document.getElementById("score").textContent = score;
       timer = setInterval(drawSnake, 125);
     }
     function drawSnake() {
-      ctx.fillStyle = "#05080d";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#f43f5e";
-      ctx.fillRect(food.x, food.y, box - 2, box - 2);
+      ctx.fillStyle = "#05080d"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#f43f5e"; ctx.fillRect(food.x, food.y, box - 2, box - 2);
       const head = { ...snake[0] };
-      if (dir === "UP") head.y -= box;
-      if (dir === "DOWN") head.y += box;
-      if (dir === "LEFT") head.x -= box;
-      if (dir === "RIGHT") head.x += box;
+      if (dir === "UP") head.y -= box; if (dir === "DOWN") head.y += box;
+      if (dir === "LEFT") head.x -= box; if (dir === "RIGHT") head.x += box;
       if (head.x < 0 || head.y < 0 || head.x >= 320 || head.y >= 320 || snake.some(s => s.x === head.x && s.y === head.y)) {
-        clearInterval(timer);
-        return;
+        clearInterval(timer); return;
       }
       snake.unshift(head);
       if (head.x === food.x && head.y === food.y) {
-        score++;
-        document.getElementById("score").textContent = score;
-        if (score > best) {
-          best = score;
-          localStorage.setItem("g8azi_snake_best", best);
-          document.getElementById("best").textContent = best;
-        }
+        score++; document.getElementById("score").textContent = score;
+        if (score > best) { best = score; localStorage.setItem("g8azi_snake_best", best); document.getElementById("best").textContent = best; }
         food = spawnFood();
-      } else {
-        snake.pop();
-      }
-      snake.forEach((p, i) => {
-        ctx.fillStyle = i === 0 ? "#38bdf8" : "#0284c7";
-        ctx.fillRect(p.x, p.y, box - 2, box - 2);
-      });
+      } else { snake.pop(); }
+      snake.forEach((p, i) => { ctx.fillStyle = i === 0 ? "#38bdf8" : "#0284c7"; ctx.fillRect(p.x, p.y, box - 2, box - 2); });
     }
+
+    // Catch the Crest
+    const cCanvas = document.getElementById("catchCanvas");
+    const cCtx = cCanvas.getContext("2d");
+    let cTimer, cScore = 0, orb = { x: 160, y: 20, r: 16, speed: 3 };
+    let cBest = Number(localStorage.getItem("g8azi_catch_best") || 0);
+    document.getElementById("catchBest").textContent = cBest;
+
+    function startCatch() {
+      clearInterval(cTimer);
+      cScore = 0; orb = { x: 40 + Math.random() * 240, y: 20, r: 16, speed: 3 };
+      document.getElementById("catchScore").textContent = cScore;
+      cTimer = setInterval(drawCatch, 25);
+    }
+    function drawCatch() {
+      cCtx.fillStyle = "#05080d"; cCtx.fillRect(0, 0, cCanvas.width, cCanvas.height);
+      cCtx.beginPath(); cCtx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+      cCtx.fillStyle = "#38bdf8"; cCtx.fill();
+      orb.y += orb.speed;
+      if (orb.y > cCanvas.height + orb.r) {
+        orb.y = 18; orb.x = 30 + Math.random() * 260; orb.speed = Math.min(8, orb.speed + 0.25);
+      }
+    }
+    cCanvas.addEventListener("click", e => {
+      const rect = cCanvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (cCanvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (cCanvas.height / rect.height);
+      if (Math.hypot(x - orb.x, y - orb.y) <= orb.r + 12) {
+        cScore++; document.getElementById("catchScore").textContent = cScore;
+        if (cScore > cBest) { cBest = cScore; localStorage.setItem("g8azi_catch_best", cBest); document.getElementById("catchBest").textContent = cBest; }
+        orb.y = 18; orb.x = 30 + Math.random() * 260;
+      }
+    });
   </script>
 </body>
 </html>
