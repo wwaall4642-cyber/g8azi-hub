@@ -23,6 +23,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
+    @media (pointer: fine) {
+      body, a, button { cursor: none; }
+    }
+
     body {
       font-family: "Cairo", system-ui, -apple-system, sans-serif;
       color: var(--text);
@@ -31,6 +35,26 @@
         radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
         linear-gradient(180deg, rgba(7, 11, 18, 0.78) 0%, rgba(7, 11, 18, 0.96) 55%, #05080e 100%),
         url("bg-clean.jpg") center / cover fixed no-repeat;
+    }
+
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+      border-radius: 50%; transform: translate(-50%, -50%);
+      transition: width 0.15s ease, height 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .cursor-dot {
+      width: 7px; height: 7px; background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .cursor-ring {
+      width: 28px; height: 28px; border: 1.5px solid rgba(56, 189, 248, 0.65);
+      background: rgba(56, 189, 248, 0.06);
+    }
+    .cursor-ring.active {
+      width: 40px; height: 40px; border-color: #f8fafc; background: rgba(56, 189, 248, 0.16);
+    }
+    @media (pointer: coarse) {
+      .cursor-dot, .cursor-ring { display: none; }
     }
 
     .topbar {
@@ -106,43 +130,49 @@
     .section-head h2 { font-family: "Cormorant Garamond", serif; font-size: 36px; font-weight: 700; }
     .section-head p { color: var(--muted); font-size: 14px; margin-top: 4px; }
 
-    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 22px; backdrop-filter: blur(10px);
-      transition: transform 0.2s, border-color 0.2s;
+    .socials-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
     }
-    .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.45); }
-    .span-12 { grid-column: span 12; }
-    .span-6 { grid-column: span 6; }
-
-    .socials-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 14px; }
     .social-img-card {
       position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden;
       border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 12px;
       text-decoration: none; color: var(--text); font-weight: 800; font-size: 13px;
       background: var(--surface-2); transition: transform 0.18s, border-color 0.18s;
     }
+    .social-img-card.center-slot {
+      grid-column: 2 / span 2;
+      aspect-ratio: 21 / 9;
+    }
     .social-img-card img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
     }
     .social-img-card::after {
       content: ""; position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(180deg, rgba(7, 11, 18, 0.12) 0%, rgba(7, 11, 18, 0.85) 100%);
+      background: linear-gradient(180deg, rgba(7, 11, 18, 0.08) 0%, rgba(7, 11, 18, 0.8) 100%);
     }
     .social-img-card span { position: relative; z-index: 2; }
     .social-img-card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-    .poster-card {
-      position: relative; min-height: 330px; border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 24px; text-decoration: none; color: var(--text);
-      background:
-        linear-gradient(180deg, rgba(7, 11, 18, 0.25) 0%, rgba(7, 11, 18, 0.92) 100%),
-        url("hero.jpg") center / cover no-repeat;
+    .dual-media { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+    .media-card {
+      position: relative; min-height: 360px; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; color: var(--text);
     }
-    .poster-card:hover { border-color: var(--accent); }
-    .poster-card h3 { font-family: "Cormorant Garamond", serif; font-size: 34px; }
+    .media-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+    }
+    .media-card::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(7, 11, 18, 0.05) 0%, rgba(7, 11, 18, 0.72) 100%);
+    }
+    .media-caption { position: relative; z-index: 2; padding: 18px 20px; font-weight: 800; font-size: 14px; color: #e2e8f0; }
+    .media-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 22px; backdrop-filter: blur(10px);
+    }
 
     .stream-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; align-items: stretch; }
     .stream-bar {
@@ -165,43 +195,48 @@
     }
     .chat-fallback.is-visible { display: flex; }
 
-    .rules-img { width: 100%; max-width: 720px; border-radius: 18px; border: 1px solid var(--border); display: block; margin: 0 auto; }
+    .mt-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px 26px;
+    }
+    .mt-banner h3 { font-family: "Cormorant Garamond", serif; font-size: 32px; font-weight: 700; }
+    .mt-banner p { color: var(--muted); font-size: 14px; }
 
-    .chars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .chars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 14px; }
     .char-card {
-      position: relative; border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--border); background: var(--surface);
-      padding: 24px; display: flex; flex-direction: column; gap: 10px;
-      backdrop-filter: blur(10px);
+      border-radius: 20px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 10px;
     }
     .char-card:hover { border-color: rgba(56, 189, 248, 0.5); transform: translateY(-2px); }
     .char-badge {
-      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
-      padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      letter-spacing: 1px; text-transform: uppercase;
+      display: inline-flex; width: fit-content; padding: 4px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 1px;
     }
     .char-badge.iaa { background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
     .char-badge.crime { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
-    .char-name { font-family: "Cormorant Garamond", serif; font-size: 32px; font-weight: 700; line-height: 1.05; }
+    .char-name { font-family: "Cormorant Garamond", serif; font-size: 32px; font-weight: 700; }
     .char-desc { color: var(--muted); font-size: 14px; line-height: 1.7; }
 
     .games-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; justify-content: center; }
     .game-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     canvas { background: #05080d; border: 1px solid var(--border); border-radius: 14px; max-width: 100%; }
     .pad { display: grid; grid-template-columns: repeat(3, 58px); gap: 8px; direction: ltr; }
-    .pad button { height: 46px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer; }
+    .pad button { height: 46px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 800; }
     .pad .empty { visibility: hidden; }
 
     @media (max-width: 900px) {
-      .span-6, .chars-grid { grid-template-columns: 1fr; grid-column: span 12; }
       .socials-grid { grid-template-columns: repeat(2, 1fr); }
-      .stream-grid { grid-template-columns: 1fr; }
+      .social-img-card.center-slot { grid-column: span 2; aspect-ratio: 16 / 9; }
+      .dual-media, .chars-grid, .stream-grid { grid-template-columns: 1fr; }
       .frame-box { min-height: 240px; }
       .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
@@ -210,7 +245,7 @@
       </a>
       <nav class="nav-links">
         <a href="#live" data-ar="البث" data-en="LIVE">البث</a>
-        <a href="#links" data-ar="الروابط" data-en="LINKS">الروابط</a>
+        <a href="#links" data-ar="المنصات" data-en="LINKS">المنصات</a>
         <a href="#rules" data-ar="القوانين" data-en="RULES">القوانين</a>
         <a href="#characters" data-ar="الشخصيات" data-en="CHARACTERS">الشخصيات</a>
         <a href="#game">Snake Game</a>
@@ -248,44 +283,37 @@
     </section>
 
     <section class="section" id="links">
-      <div class="section-head">
-        <div class="eyebrow">FIND ME</div>
-        <h2 data-ar="كل شيء في مكان واحد" data-en="Everything in one place">كل شيء في مكان واحد</h2>
-      </div>
-      <div class="bento">
-        <div class="span-12 socials-grid">
-          <a class="social-img-card" href="https://kick.com/g8azi" target="_blank">
-            <img data-base="kick" src="kick.png" alt="Kick" />
-            <span>Kick ↗</span>
-          </a>
-          <a class="social-img-card" href="https://www.tiktok.com/@g8azi_" target="_blank">
-            <img data-base="tiktok" src="tiktok.png" alt="TikTok" />
-            <span>TikTok ↗</span>
-          </a>
-          <a class="social-img-card" href="https://discord.gg/2AUBmUX9FF" target="_blank">
-            <img data-base="discord" src="discord.png" alt="Discord" />
-            <span>Discord ↗</span>
-          </a>
-          <a class="social-img-card" href="https://x.com/G4ior" target="_blank">
-            <img data-base="x" src="x.png" alt="X" />
-            <span>X ↗</span>
-          </a>
-          <a class="social-img-card" href="https://whatsapp.com/channel/0029VbEEIvp23n3YtwpTBx3J" target="_blank">
-            <img data-base="whatsapp" src="whatsapp.png" alt="WhatsApp" />
-            <span>WhatsApp ↗</span>
-          </a>
-        </div>
-
-        <a class="poster-card span-6" href="#rules">
-          <span class="eyebrow" style="color:var(--accent);font-size:11px;font-weight:800;">COMMUNITY</span>
-          <h3 data-ar="قوانين البث" data-en="Stream Rules">قوانين البث</h3>
-          <p style="color:#cbd5e1;font-size:13px;" data-ar="اطلع على القوانين قبل المشاركة في الشات." data-en="Read the chat guidelines before joining.">اطلع على القوانين قبل المشاركة في الشات.</p>
+      <div class="socials-grid">
+        <a class="social-img-card" href="https://kick.com/g8azi" target="_blank">
+          <img data-base="kick" src="kick.png" alt="Kick" />
+          <span>Kick ↗</span>
         </a>
+        <a class="social-img-card" href="https://www.tiktok.com/@g8azi_" target="_blank">
+          <img data-base="tiktok" src="tiktok.png" alt="TikTok" />
+          <span>TikTok ↗</span>
+        </a>
+        <a class="social-img-card" href="https://x.com/G4ior" target="_blank">
+          <img data-base="x" src="x.png" alt="X" />
+          <span>X ↗</span>
+        </a>
+        <a class="social-img-card" href="https://discord.gg/2AUBmUX9FF" target="_blank">
+          <img data-base="discord" src="discord.png" alt="Discord" />
+          <span>Discord ↗</span>
+        </a>
+        <a class="social-img-card center-slot" href="https://whatsapp.com/channel/0029VbEEIvp23n3YtwpTBx3J" target="_blank">
+          <img data-base="whatsapp" src="whatsapp.png" alt="WhatsApp" />
+          <span>WhatsApp ↗</span>
+        </a>
+      </div>
 
-        <a class="poster-card span-6" href="https://abnpay.co/s/WMd_mF" target="_blank">
-          <span class="eyebrow" style="color:var(--accent);font-size:11px;font-weight:800;">SUPPORT</span>
-          <h3>Donation</h3>
-          <p style="color:#cbd5e1;font-size:13px;" data-ar="دعم مباشر للقناة عبر ABNPay." data-en="Direct support via ABNPay.">دعم مباشر للقناة عبر ABNPay.</p>
+      <div class="dual-media" id="rules">
+        <a class="media-card" href="#rules-img">
+          <img data-base="rules" src="rules.png" alt="Stream Rules" />
+          <div class="media-caption" data-ar="قوانين البث" data-en="Stream Rules">قوانين البث</div>
+        </a>
+        <a class="media-card" href="https://abnpay.co/s/WMd_mF" target="_blank">
+          <img data-base="donation" src="donation.jpg" alt="Donation" />
+          <div class="media-caption" data-ar="دعم بث مباشر" data-en="Live Stream Support">دعم بث مباشر</div>
         </a>
       </div>
     </section>
@@ -294,7 +322,6 @@
       <div class="section-head">
         <div class="eyebrow">LIVE</div>
         <h2 data-ar="شاهد البث" data-en="Watch the stream">شاهد البث</h2>
-        <p data-ar="يتحدث تلقائياً عند فتح البث عبر Netlify Function." data-en="Updates automatically when live via Netlify Function.">يتحدث تلقائياً عند فتح البث عبر Netlify Function.</p>
       </div>
 
       <div class="stream-bar">
@@ -321,7 +348,7 @@
           <div class="chat-frame-wrap">
             <iframe id="kickChat" src="https://kick.com/popout/g8azi/chat" referrerpolicy="no-referrer-when-downgrade"></iframe>
             <div class="chat-fallback" id="chatFallback">
-              <p style="color:var(--muted);font-size:13px;" data-ar="منصة Kick تمنع عرض الشات داخل الإطار في بعض المتصفحات. افتحه في نافذة مستقلة." data-en="Kick blocks embedding chat in some browsers. Open it in a pop-out window.">منصة Kick تمنع عرض الشات داخل الإطار في بعض المتصفحات. افتحه في نافذة مستقلة.</p>
+              <p style="color:var(--muted);font-size:13px;" data-ar="افتح الشات في نافذة مستقلة." data-en="Open chat in a pop-out window.">افتح الشات في نافذة مستقلة.</p>
               <a class="btn-accent" href="https://kick.com/popout/g8azi/chat" target="_blank" rel="noopener" data-ar="فتح الشات ↗" data-en="Open Chat ↗">فتح الشات ↗</a>
             </div>
           </div>
@@ -329,32 +356,26 @@
       </div>
     </section>
 
-    <section class="section" id="rules">
-      <div class="section-head">
-        <div class="eyebrow">RULES</div>
-        <h2 data-ar="قوانين البث" data-en="Stream Rules">قوانين البث</h2>
-      </div>
-      <div class="card" style="text-align:center;">
-        <img class="rules-img" data-base="rules" src="rules.png" alt="G8AZI Stream Rules" />
-      </div>
-    </section>
-
     <section class="section" id="characters">
-      <div class="section-head">
-        <div class="eyebrow">ROLEPLAY</div>
-        <h2 data-ar="الشخصيات" data-en="Characters">الشخصيات</h2>
-        <p data-ar="الشخصيات المعتمدة في البث والرول بلاي." data-en="Active roleplay characters featured on stream.">الشخصيات المعتمدة في البث والرول بلاي.</p>
+      <div class="mt-banner">
+        <div>
+          <div class="eyebrow" style="color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;">MT ROLEPLAY</div>
+          <h3>My Characters in MT</h3>
+          <p data-ar="الشخصيات التي ألعب بها في سيرفر MT." data-en="Meet the characters I play in MT.">الشخصيات التي ألعب بها في سيرفر MT.</p>
+        </div>
+        <button class="btn-accent" onclick="toggleCharacters()" data-ar="View characters" data-en="View characters">View characters</button>
       </div>
-      <div class="chars-grid">
+
+      <div class="chars-grid" id="charsPanel">
         <div class="char-card">
           <span class="char-badge iaa">IAA • MILITARY</span>
           <div class="char-name">Ghazi algohani</div>
-          <p class="char-desc" data-ar="شخصية عسكرية تابعة لـ IAA — مهام ميدانية، انضباط، وعمليات خاصة." data-en="IAA military operative — tactical field operations and high-stakes assignments.">شخصية عسكرية تابعة لـ IAA — مهام ميدانية، انضباط، وعمليات خاصة.</p>
+          <p class="char-desc" data-ar="شخصية عسكرية تابعة لـ IAA — مهام ميدانية وعمليات خاصة." data-en="IAA military operative — tactical operations and field duties.">شخصية عسكرية تابعة لـ IAA — مهام ميدانية وعمليات خاصة.</p>
         </div>
         <div class="char-card">
-          <span class="char-badge crime">CRIMINAL • STREET</span>
+          <span class="char-badge crime">CRIMINAL</span>
           <div class="char-name">Marcus crowe</div>
-          <p class="char-desc" data-ar="شخصية مواطن / مجرم — تحركات سريعة، صفقات خطيرة، ومطاردات." data-en="Criminal persona — underground moves, risky jobs, and high-heat chases.">شخصية مواطن / مجرم — تحركات سريعة، صفقات خطيرة، ومطاردات.</p>
+          <p class="char-desc" data-ar="شخصية مواطن / مجرم — تحركات سريعة ومطاردات." data-en="Criminal persona — street moves and high-heat chases.">شخصية مواطن / مجرم — تحركات سريعة ومطاردات.</p>
         </div>
       </div>
     </section>
@@ -371,9 +392,7 @@
         </div>
 
         <div id="snakePanel" class="game-wrap">
-          <p style="color:var(--muted);font-size:14px;">
-            Score: <b id="score">0</b> | Best: <b id="best">0</b>
-          </p>
+          <p style="color:var(--muted);font-size:14px;">Score: <b id="score">0</b> | Best: <b id="best">0</b></p>
           <canvas id="snakeCanvas" width="320" height="320"></canvas>
           <div class="pad">
             <div class="empty"></div>
@@ -387,9 +406,7 @@
         </div>
 
         <div id="catchPanel" class="game-wrap" style="display:none;">
-          <p style="color:var(--muted);font-size:14px;">
-            Score: <b id="catchScore">0</b> | Best: <b id="catchBest">0</b>
-          </p>
+          <p style="color:var(--muted);font-size:14px;">Score: <b id="catchScore">0</b> | Best: <b id="catchBest">0</b></p>
           <canvas id="catchCanvas" width="320" height="320"></canvas>
           <button class="btn-accent" onclick="startCatch()">Start / Restart</button>
         </div>
@@ -401,28 +418,47 @@
     let lang = "ar";
     let lastStatus = { live: false, game: "", viewers: 0 };
 
+    const dot = document.getElementById("cursorDot");
+    const ring = document.getElementById("cursorRing");
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    window.addEventListener("mousemove", e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + "px"; dot.style.top = my + "px";
+    });
+    (function loopCursor() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.left = rx + "px"; ring.style.top = ry + "px";
+      requestAnimationFrame(loopCursor);
+    })();
+    document.querySelectorAll("a, button").forEach(el => {
+      el.addEventListener("mouseenter", () => ring.classList.add("active"));
+      el.addEventListener("mouseleave", () => ring.classList.remove("active"));
+    });
+
     document.querySelectorAll("img[data-base]").forEach(img => {
-      const exts = ["png", "jpg", "jpeg", "webp"];
+      const exts = ["jpg", "png", "jpeg", "webp"];
       const base = img.getAttribute("data-base");
       let idx = 0;
       img.addEventListener("error", () => {
         idx++;
-        if (idx < exts.length) {
-          img.src = `${base}.${exts[idx]}`;
-        } else {
-          img.style.display = "none";
-        }
+        if (idx < exts.length) img.src = `${base}.${exts[idx]}`;
+        else img.style.display = "none";
       });
     });
+
+    function toggleCharacters() {
+      const panel = document.getElementById("charsPanel");
+      const hidden = panel.style.display === "none";
+      panel.style.display = hidden ? "grid" : "none";
+      if (hidden) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
 
     function toggleLang() {
       lang = lang === "ar" ? "en" : "ar";
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
       document.getElementById("langBtn").textContent = lang === "ar" ? "EN" : "AR";
-      document.querySelectorAll("[data-ar]").forEach(el => {
-        el.textContent = el.getAttribute(`data-${lang}`);
-      });
+      document.querySelectorAll("[data-ar]").forEach(el => el.textContent = el.getAttribute(`data-${lang}`));
       renderStatus(lastStatus);
     }
 
@@ -446,11 +482,9 @@
       frame.addEventListener("load", () => {
         loaded = true;
         try {
-          const doc = frame.contentDocument || frame.contentWindow?.document;
-          const text = doc?.body?.innerText?.trim() || "";
+          const text = (frame.contentDocument || frame.contentWindow?.document)?.body?.innerText?.trim() || "";
           if (text.includes('"message"') || text.length < 15) {
-            frame.style.display = "none";
-            fallback.classList.add("is-visible");
+            frame.style.display = "none"; fallback.classList.add("is-visible");
           }
         } catch (_) {}
       });
@@ -491,7 +525,6 @@
       document.getElementById("tabCatch").className = !isSnake ? "btn-accent" : "btn-ghost";
     }
 
-    // Snake Game
     const canvas = document.getElementById("snakeCanvas");
     const ctx = canvas.getContext("2d");
     const box = 20;
@@ -536,7 +569,6 @@
       snake.forEach((p, i) => { ctx.fillStyle = i === 0 ? "#38bdf8" : "#0284c7"; ctx.fillRect(p.x, p.y, box - 2, box - 2); });
     }
 
-    // Catch the Crest
     const cCanvas = document.getElementById("catchCanvas");
     const cCtx = cCanvas.getContext("2d");
     let cTimer, cScore = 0, orb = { x: 160, y: 20, r: 16, speed: 3 };
