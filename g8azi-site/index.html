@@ -153,14 +153,21 @@
     .social-img-card span { position: relative; z-index: 2; }
     .social-img-card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-    .dual-media {
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-top: 18px;
-      align-items: start;
+    /* ترتيب القوانين والدونيشن عمودياً في المنتصف */
+    .stacked-media {
+      display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 24px;
     }
+    .rules-raw {
+      display: block; width: 100%; max-width: 480px; aspect-ratio: 480 / 640;
+      object-fit: cover; border-radius: 16px;
+      transition: transform 0.18s;
+    }
+    .rules-raw:hover { transform: translateY(-2px); }
 
     .donation-card {
-      position: relative; width: 100%; aspect-ratio: 854 / 285; border-radius: 16px; overflow: hidden;
-      border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 14px 18px;
+      position: relative; width: 100%; max-width: 720px; aspect-ratio: 854 / 285;
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      display: flex; align-items: flex-end; padding: 14px 18px;
       text-decoration: none; color: var(--text); font-weight: 800; font-size: 14px;
       background: var(--surface-2); transition: transform 0.18s, border-color 0.18s;
     }
@@ -173,13 +180,6 @@
     }
     .donation-card span { position: relative; z-index: 2; }
     .donation-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-
-    .rules-raw {
-      display: block; width: 100%; max-width: 480px; aspect-ratio: 480 / 640;
-      object-fit: cover; border-radius: 16px; margin: 0 auto;
-      transition: transform 0.18s;
-    }
-    .rules-raw:hover { transform: translateY(-2px); }
 
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
@@ -239,7 +239,7 @@
     @media (max-width: 900px) {
       .socials-grid { grid-template-columns: repeat(2, 1fr); }
       .social-img-card.center-slot { grid-column: span 2; aspect-ratio: 16 / 9; }
-      .dual-media, .chars-grid, .stream-grid { grid-template-columns: 1fr; }
+      .chars-grid, .stream-grid { grid-template-columns: 1fr; }
       .frame-box { min-height: 240px; }
       .nav-links { display: none; }
     }
@@ -318,13 +318,13 @@
         </a>
       </div>
 
-      <div class="dual-media" id="rules">
+      <div class="stacked-media" id="rules">
+        <img class="rules-raw" data-base="rules" src="rules.png" alt="Stream Rules" />
+
         <a class="donation-card" href="https://abnpay.co/s/WMd_mF" target="_blank" rel="noopener">
           <img data-base="donation" src="donation.jpg" alt="Donation" />
           <span data-ar="إذا حاب تدعم مشكور مقدماً ↗" data-en="If you want to support, thanks in advance ↗">إذا حاب تدعم مشكور مقدماً ↗</span>
         </a>
-
-        <img class="rules-raw" data-base="rules" src="rules.png" alt="Stream Rules" />
       </div>
     </section>
 
